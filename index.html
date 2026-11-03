@@ -7,7 +7,7 @@
   <!-- Primary Meta Tags -->
   <meta name="title" content="MapPFN: Learning Causal Perturbation Maps in Context">
   <meta name="description" content="MapPFN is a prior-data fitted network that uses in-context learning to predict single-cell perturbation effects, pre-trained on a synthetic biological prior of in silico gene knockouts.">
-  <meta name="keywords" content="perturbation prediction, prior-data fitted networks, in-context learning, single-cell, causal inference, synthetic pretraining, machine learning">
+  <meta name="keywords" content="perturbation prediction, prior-data fitted networks, in-context learning, single-cell, causal inference, synthetic pre-training, machine learning">
   <meta name="author" content="Marvin Sextro, Weronika K&#322;os, Gabriel Dernbach">
   <meta name="robots" content="index, follow">
   <meta name="language" content="English">
@@ -154,7 +154,7 @@
             </div>
 
             <div class="is-size-6 publication-authors" style="font-size: clamp(0.85rem, 2vw, 1rem) !important;">
-              <span class="author-block"><sup>1</sup>Machine Learning Group, TU Berlin &nbsp; <sup>2</sup>BIFOLD &nbsp; <sup>3</sup>Aignostics &nbsp; <sup>4</sup>Charit&eacute;</span>
+              <span class="author-block"><sup>1</sup>TU Berlin &nbsp; <sup>2</sup>BIFOLD &nbsp; <sup>3</sup>Aignostics &nbsp; <sup>4</sup>Charit&eacute;</span>
             </div>
 
             <div class="publication-logos" style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin: 1rem 0;">
@@ -237,40 +237,18 @@
         <ul>
           <li>Perturbation effects are <strong>context-dependent</strong></li>
           <li>Combinatorial space <strong>infeasible to cover experimentally</strong></li>
-          <li>Existing methods <strong>retrain and tune per dataset</strong></li>
-          <li>No method conditions on <strong>interventional data</strong></li>
+          <li>Existing methods <strong>retrain per dataset and gene set</strong></li>
+          <li>No method conditions on <strong>interventional experiments</strong></li>
         </ul>
       </div>
 
-      <h2 class="title is-3 has-text-centered" style="margin-top: 2rem;">Our Solution</h2>
-      <div class="columns is-centered">
-        <div class="column is-one-third">
-          <div class="highlight-card">
-            <div class="highlight-icon">
-              <i class="fas fa-flask"></i>
-            </div>
-            <h3 class="highlight-title">Pre-training on Synthetic Data</h3>
-            <p>A prior-data fitted network (PFN) that meta-learns causal perturbation prediction.</p>
-          </div>
-        </div>
-        <div class="column is-one-third">
-          <div class="highlight-card">
-            <div class="highlight-icon">
-              <i class="fas fa-bolt"></i>
-            </div>
-            <h3 class="highlight-title">Interventional Context Conditioning</h3>
-            <p>Leverage observed interventions to improve identifiability of causal structure.</p>
-          </div>
-        </div>
-        <div class="column is-one-third">
-          <div class="highlight-card">
-            <div class="highlight-icon">
-              <i class="fas fa-brain"></i>
-            </div>
-            <h3 class="highlight-title">In-Context Learning (ICL)</h3>
-            <p>Adapt to unseen biological contexts and gene sets at inference time.</p>
-          </div>
-        </div>
+      <h2 class="title is-3 has-text-centered" style="margin-top: 2rem;">Contributions</h2>
+      <div class="content has-text-left">
+        <ul>
+          <li>Framing perturbation prediction as an <strong>in-context learning</strong> problem given a set of interventional experiments</li>
+          <li>MapPFN, the <strong>first prior-data fitted network</strong> for perturbation prediction, decoupling pre-training from limited wet-lab data</li>
+          <li>Evaluation on <strong>synthetic and single-cell data</strong>, adapting a single pre-trained model to new datasets and gene sets</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -280,29 +258,18 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered">Method</h2>
 
-      <div class="content has-text-justified">
-        <p>
-          Draw causal model <span style="color: #E69F00; font-weight: 600;">$\psi$</span> from prior <span style="color: #E69F00; font-weight: 600;">$p(\psi)$</span>, generate <span style="color: #0072B2; font-weight: 600;">$\mathbf{Y}^{\text{obs}}$</span> and build context <span style="color: #009E73; font-weight: 600;">$\mathcal{C} = \{(t_k, \mathbf{Y}^{\text{int}}_k)\}_{k=1}^K$</span> by intervening with treatments <span style="color: #D55E00; font-weight: 600;">$t_k \in \mathcal{T}$</span>. MapPFN uses a Multimodal Diffusion Transformer (MMDiT) to approximate the <strong>posterior predictive distribution</strong>:
-        </p>
-      </div>
-      <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; text-align: center; max-width: 100%;">
-        $$p(\mathbf{y}_q^{\text{int}} \mid \text{do}({\color{#D55E00} t_q}), {\color{#0072B2} \mathbf{Y}^{\text{obs}}}, {\color{#009E73} \mathcal{C}}) = \int p(\mathbf{y}_q^{\text{int}} \mid \text{do}({\color{#D55E00} t_q}), {\color{#0072B2} \mathbf{Y}^{\text{obs}}}, {\color{#E69F00} \psi}) \; p({\color{#E69F00} \psi} \mid {\color{#0072B2} \mathbf{Y}^{\text{obs}}}, {\color{#009E73} \mathcal{C}}) \; d{\color{#E69F00} \psi}$$
-      </div>
-
       <div class="result-figure" style="margin-bottom: 2rem;">
-        <img src="static/images/overview_poster.svg" alt="MapPFN overview" class="overview-figure" style="max-width: 80%; width: 80%; height: auto;" loading="eager">
+        <img src="static/images/overview.svg" alt="MapPFN overview" class="overview-figure" style="max-width: 90%; width: 90%; height: auto;" loading="eager">
         <p class="has-text-centered is-size-6 has-text-grey"><strong>MapPFN overview.</strong> During pre-training, synthetic causal models are drawn to generate observational and interventional distributions. MapPFN meta-learns to map between pre- and post-perturbation distributions across many causal structures. At inference, it predicts cell-level post-perturbation distributions in one step through amortized inference.</p>
       </div>
 
-      <div class="method-step">
-        <h3 class="title is-4">Synthetic Biological Prior</h3>
-        <div class="content has-text-justified">
-          <ul>
-            <li><strong>Preferential attachment</strong> gene regulatory network (GRN) generator with sparse, directed, modular graphs</li>
-            <li>Simulation of <strong>gene expression dynamics</strong> and <strong><em>in silico</em> knockouts</strong> via stochastic differential equations (SDEs)</li>
-            <li><strong>Counterfactual</strong> prior improves downstream performance</li>
-          </ul>
-        </div>
+      <div class="content has-text-justified">
+        <p>
+          Draw causal model <span style="color: #E69F00; font-weight: 600;">$\psi$</span> from prior <span style="color: #E69F00; font-weight: 600;">$p(\psi)$</span>, generate <span style="color: #0072B2; font-weight: 600;">$\mathbf{Y}^{\text{obs}}$</span> and build context <span style="color: #009E73; font-weight: 600;">$\mathcal{C} = \{(t_k, \mathbf{Y}^{\text{int}}_k)\}_{k=1}^K$</span> by intervening with treatments <span style="color: #D55E00; font-weight: 600;">$t_k$</span>. MapPFN <strong>meta-learns</strong> to predict the outcome of an unseen intervention <span style="color: #D55E00; font-weight: 600;">$t_q$</span> by minimizing $\mathcal{L}(\hat{\mathbf{Y}}_q^{\text{int}}, \mathbf{Y}_q^{\text{int}})$ across many <span style="color: #E69F00; font-weight: 600;">$\psi$</span>. MapPFN approximates the posterior predictive distribution
+        </p>
+      </div>
+      <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; text-align: center; max-width: 100%; margin: -1rem 0;">
+        $$p(\mathbf{y}_q^{\text{int}} \mid \text{do}({\color{#D55E00} t_q}), {\color{#0072B2} \mathbf{Y}^{\text{obs}}}, {\color{#009E73} \mathcal{C}}) = \int p(\mathbf{y}_q^{\text{int}} \mid \text{do}({\color{#D55E00} t_q}), {\color{#0072B2} \mathbf{Y}^{\text{obs}}}, {\color{#E69F00} \psi}) \; p({\color{#E69F00} \psi} \mid {\color{#0072B2} \mathbf{Y}^{\text{obs}}}, {\color{#009E73} \mathcal{C}}) \; d{\color{#E69F00} \psi}$$
       </div>
     </div>
   </section>
